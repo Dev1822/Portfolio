@@ -1,123 +1,110 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Code2, Cpu, Globe, FileText, Github, Linkedin, Youtube, Twitter } from "lucide-react";
-import Scene3D from "./animations/Scene3D";
-import Reveal from "./animations/Reveal";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import profileImg from "../assets/profile/profile.webp";
+
+const socials = [
+  { label: "GitHub", href: "https://github.com/Dev1822" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-daxin-patel/" },
+  { label: "LeetCode", href: "https://leetcode.com/Dev_D_Patel" },
+  { label: "YouTube", href: "https://www.youtube.com/@DevDaxinPatel" },
+  { label: "X / Twitter", href: "https://x.com/DevPatel1822" },
+];
 
 export default function Hero() {
-
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-      <Scene3D />
+    <section className="w-full border-b border-theme-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
+        {/* Top Metadata Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-8 mb-10 border-b border-theme-border-light font-mono text-[11px] uppercase tracking-[0.14em] text-secondary">
+          <span>Dev Patel — Computer Engineering</span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+            Open to internships &amp; engineering roles
+          </span>
+        </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full z-10">
-        <Reveal delay={0.2} stagger={0.1}>
-          <div className="max-w-4xl flex flex-col items-center text-center md:items-start md:text-left transition-all duration-500">
-
-            {/* Status Badge */}
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full backdrop-blur-lg bg-white/5 border border-white/10 mb-6">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-              <span className="font-spacemono text-[11px] tracking-widest text-secondary uppercase">
-                Open to opportunities
-              </span>
-            </div>
-
-            {/* Heading */}
-            <h1 className="font-syne text-2xl sm:text-4xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[1.1] mb-6">
-              Hi, I'm{" "}
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-white via-white to-gray-500">
-                Dev Patel
-              </span>
-              <br />
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-accent to-blue-400">
-                Building the future.
-              </span>
+        {/* Asymmetric 12-Column Editorial Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left: Headline + Intro + Actions */}
+          <div className="lg:col-span-8">
+            <h1 className="font-editorial text-[clamp(2.4rem,5.5vw,4.5rem)] font-normal tracking-[-0.025em] leading-[1.04] text-primary mb-7">
+              I build full-stack web apps and machine learning tools.
             </h1>
 
-            {/* Description */}
-            <p className="font-sans text-sm sm:text-base md:text-xl text-secondary max-w-xl mb-10 leading-relaxed">
-              Full Stack Developer | Data Analyst.{" "}
-              <br className="hidden md:block" />
-              Building modern AI applications and scalable web solutions.
+            <p className="text-base sm:text-lg text-secondary max-w-2xl leading-[1.65] mb-10">
+              I&apos;m a Computer Engineering undergraduate in Gujarat, India. I ship
+              React and Node.js applications, train scikit-learn prediction
+              models, and publish exploratory data analyses—focusing on clear
+              interfaces and reliable code.
             </p>
 
-            {/* CTA */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-8 w-full sm:w-auto">
+            {/* Primary Actions */}
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-12">
               <a
                 href="#projects"
-                className="group px-8 py-3 rounded-xl bg-white text-black font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:scale-105"
+                className="inline-flex items-center gap-2 px-5 py-3 bg-primary text-background text-sm font-medium rounded-sm hover:bg-accent hover:text-accent-fg transition-colors duration-200"
               >
-                View Projects
-                <ArrowRight
-                  size={18}
-                  className="transition-transform group-hover:translate-x-1"
-                />
+                <span>Selected work</span>
+                <ArrowDown size={15} aria-hidden="true" />
               </a>
+
               <a
                 href="/Dev_Patel_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group px-8 py-3 rounded-xl backdrop-blur-lg bg-white/5 border border-white/10 text-white font-semibold flex items-center justify-center gap-2 transition-all duration-300 hover:scale-105 hover:bg-white/10"
+                className="inline-flex items-center gap-2 px-5 py-3 border border-theme-border text-primary text-sm font-medium rounded-sm hover:border-primary/50 hover:bg-theme-hover-bg transition-colors duration-200"
               >
-                View Resume
-                <FileText
-                  size={18}
-                  className="transition-transform group-hover:scale-110"
-                />
+                <span>Resume (PDF)</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+
+              <a
+                href="mailto:devpatel2007jan@gmail.com"
+                className="text-sm font-mono text-secondary hover:text-accent transition-colors editorial-link ml-0 sm:ml-2"
+              >
+                devpatel2007jan@gmail.com
               </a>
             </div>
 
-            {/* Social Links */}
-            <div className="flex items-center justify-center md:justify-start flex-wrap gap-2 sm:gap-4">
-              {[
-                { icon: Github, href: "https://github.com/Dev1822", label: "GitHub" },
-                { icon: Linkedin, href: "https://www.linkedin.com/in/dev-daxin-patel/", label: "LinkedIn" },
-                { icon: Code2, href: "https://leetcode.com/Dev_D_Patel", label: "LeetCode" },
-                { icon: Youtube, href: "https://www.youtube.com/@DevDaxinPatel", label: "YouTube" },
-                { icon: Twitter, href: "https://x.com/DevPatel1822", label: "Twitter" }
-              ].map((social, i) => (
+            {/* Social Links Row */}
+            <div className="pt-6 border-t border-theme-border-light flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                Profiles
+              </span>
+              {socials.map((s) => (
                 <a
-                  key={i}
-                  href={social.href}
+                  key={s.label}
+                  href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="p-3 rounded-xl backdrop-blur-lg bg-white/5 border border-white/10 text-secondary hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                  className="text-sm text-secondary hover:text-primary transition-colors editorial-link inline-flex items-center gap-1"
                 >
-                  <social.icon size={20} />
+                  <span>{s.label}</span>
+                  <ArrowUpRight size={12} className="opacity-60" aria-hidden="true" />
                 </a>
               ))}
             </div>
-
           </div>
-        </Reveal>
-      </div>
 
-      {/* Floating Icons */}
-      <div className="absolute inset-0 pointer-events-none z-0 hidden lg:block overflow-hidden">
-        <motion.div
-          animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[20%] right-[15%] w-16 h-16 backdrop-blur-lg bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center opacity-40"
-        >
-          <Code2 className="text-accent w-8 h-8" />
-        </motion.div>
-
-        <motion.div
-          animate={{ y: [0, 25, 0], rotate: [0, -10, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="absolute bottom-[20%] right-[25%] w-20 h-20 backdrop-blur-lg bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center opacity-30"
-        >
-          <Cpu className="text-blue-400 w-10 h-10" />
-        </motion.div>
-
-        <motion.div
-          animate={{ y: [0, -15, 0], rotate: [0, 15, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="absolute top-[40%] right-[5%] w-12 h-12 backdrop-blur-lg bg-white/5 border border-white/10 rounded-full flex items-center justify-center opacity-20"
-        >
-          <Globe className="text-white w-6 h-6" />
-        </motion.div>
+          {/* Right: Portrait + Ledger Caption */}
+          <div className="lg:col-span-4">
+            <figure className="border border-theme-border bg-surface p-2 rounded-sm max-w-sm lg:max-w-none">
+              <div className="aspect-[4/5] w-full overflow-hidden bg-surface-light">
+                <img
+                  src={profileImg}
+                  alt="Portrait of Dev Patel"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: "50% 20%" }}
+                  loading="eager"
+                />
+              </div>
+              <figcaption className="pt-3 pb-1 px-1 flex items-center justify-between font-mono text-[11px] text-secondary">
+                <span>Kalol, Gujarat</span>
+                <span>B.E. Computer Eng.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
   );

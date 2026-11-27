@@ -1,23 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Trophy,
-  Calendar,
-  Github,
-  ExternalLink,
-  ChevronLeft,
-  ChevronRight,
-  X,
-  Medal,
-} from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
-import Reveal from "./animations/Reveal";
-
-// Certificates
 import electrosphereCert from "../assets/hackathon/Electrosphere/Certificate/Electrosphere 2026 Certificate.webp";
 import dopplegangerCert from "../assets/hackathon/Doppleganger/Certificate/Doppleganger.webp";
 
-// Images
 import dImage1 from "../assets/hackathon/Doppleganger/image1.webp";
 import dImage2 from "../assets/hackathon/Doppleganger/image2.webp";
 import dImage3 from "../assets/hackathon/Doppleganger/image3.webp";
@@ -28,13 +14,11 @@ import eImage2 from "../assets/hackathon/Electrosphere/image2.webp";
 import eImage3 from "../assets/hackathon/Electrosphere/image3.webp";
 import eImage4 from "../assets/hackathon/Electrosphere/image4.webp";
 
-// CharusatXOceanlabs
 import charusatCert from "../assets/hackathon/CharusatXOceanlabs/Certificate/CharusatXOceanlabs.webp";
 import cImage1 from "../assets/hackathon/CharusatXOceanlabs/image1.webp";
 import cImage2 from "../assets/hackathon/CharusatXOceanlabs/image2.webp";
 import cImage3 from "../assets/hackathon/CharusatXOceanlabs/image3.webp";
 
-// HackSprint
 import hacksprintCert from "../assets/hackathon/Hacksprint/Certificate/Hacksprint.webp";
 import hImage1 from "../assets/hackathon/Hacksprint/image1.webp";
 import hImage2 from "../assets/hackathon/Hacksprint/image2.webp";
@@ -47,15 +31,13 @@ const hackathons = [
     title: "HackSprint",
     organization: "CodingGita",
     date: "2026",
-    badge: { type: "bronze", text: "3rd Place" },
-    description:
-      "It's a platform to innovate, learn, and build real-world solutions. Collaborate with your peers, challenge yourself, and create something that makes a difference.",
+    result: "3rd Place",
     images: [hacksprintCert, hImage1, hImage2, hImage3, hImage4, hImage5],
     project: {
-      name: "Tales Beyond the Tomb - Multiplayer Horror Game",
+      name: "Tales Beyond the Tomb",
       description:
-        "An immersive, real-time multiplayer horror mystery game. Players join haunted lobbies, communicate via live voice chat, explore chilling environments, uncover AI-generated clues, and vote to accuse the suspect hiding among them.",
-      tech: ["React", "Node", "MongoDB"],
+        "Real-time multiplayer mystery game with voice-chat lobbies, AI-generated clues, and suspect voting.",
+      tech: ["React", "Node.js", "MongoDB"],
       github: "https://github.com/Dev1822/syntaxsquad",
       demo: "https://tales-beyond-the-tomb-syntax-squad.vercel.app/",
     },
@@ -64,14 +46,12 @@ const hackathons = [
     title: "Doppleganger",
     organization: "OpenPools",
     date: "2026",
-    description:
-      "An innovation-driven hackathon focused on solving real-world challenges through collaborative development.",
     images: [dopplegangerCert, dImage1, dImage2, dImage3, dImage4],
     project: {
       name: "PlantPal",
       description:
-        "AI-powered plant care platform with smart watering, pest detection, and a community hub.",
-      tech: ["React", "Node", "MySQL"],
+        "Plant care platform featuring watering schedules, pest detection, and a community hub.",
+      tech: ["React", "Node.js", "MySQL"],
       github: "https://github.com/Dev1822/PlantPal",
       demo: "https://plant-pal-ten.vercel.app/",
     },
@@ -80,368 +60,270 @@ const hackathons = [
     title: "Electrosphere 2026",
     organization: "Tech Fest",
     date: "2026",
-    description:
-      "A high-stakes technical competition focused on innovative engineering solutions.",
     images: [electrosphereCert, eImage1, eImage2, eImage3, eImage4],
     project: {
       name: "Kalix AI",
       description:
-        "Modern AI assistant with chat and audio based reply for solving your queries.",
-      tech: ["HTML", "CSS", "JS"],
+        "Chat and audio-reply assistant built for answering user queries quickly.",
+      tech: ["HTML", "CSS", "JavaScript"],
       github: "https://github.com/Dev1822/Kalix",
       demo: "https://kalix-syntax-squad.vercel.app/",
     },
   },
   {
     title: "OceanLab X CHARUSAT Hacks",
-    organization: "DEPSTAR & OceanLab",
+    organization: "DEPSTAR & OceanLab · 48-hour Offline",
     date: "2026",
-    description:
-      "A national-level 48-hour offline hackathon focused on building AI-first SaaS solutions.",
     images: [charusatCert, cImage1, cImage2, cImage3],
     project: {
       name: "Venture AI",
       description:
-        "An AI-powered startup validator that analyzes business ideas using market data and competitor analysis.",
-      tech: ["React", "Tailwind","Node.js","Express","MongoDB"],
+        "Startup idea validator that evaluates concepts against market data and competitor analysis.",
+      tech: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
       github: "https://github.com/Dev1822/VentureAI",
       demo: "https://venture-ai-devduo.vercel.app/",
     },
   },
 ];
 
-const HackathonCard = ({ hackathon, onImageClick }) => {
+function HackathonRow({ hackathon, onOpenGallery }) {
   const [index, setIndex] = useState(0);
+  const total = hackathon.images.length;
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % hackathon.images.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [hackathon.images.length]);
-
-  const next = () =>
-    setIndex((prev) => (prev + 1) % hackathon.images.length);
-  const prev = () =>
-    setIndex((prev) =>
-      (prev - 1 + hackathon.images.length) % hackathon.images.length
-    );
+  const prev = (e) => {
+    e.stopPropagation();
+    setIndex((i) => (i - 1 + total) % total);
+  };
+  const next = (e) => {
+    e.stopPropagation();
+    setIndex((i) => (i + 1) % total);
+  };
 
   return (
-    <div className="h-full">
-        <div
-          className="group relative rounded-2xl overflow-hidden h-full flex flex-col
-          bg-linear-to-br from-white/5 to-white/2
-          border border-white/10 
-          shadow-[0_10px_40px_rgba(0,0,0,0.4)]"
-        >
-          {hackathon.badge && (
-            <div className={`absolute top-4 right-4 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shadow-xl border
-              ${hackathon.badge.type === 'bronze' ? 'bg-gradient-to-r from-[#CD7F32] to-[#8B4513] text-white border-[#CD7F32]/50' : ''}
-              ${hackathon.badge.type === 'silver' ? 'bg-gradient-to-r from-[#C0C0C0] to-[#808080] text-white border-[#C0C0C0]/50' : ''}
-              ${hackathon.badge.type === 'gold' ? 'bg-gradient-to-r from-[#FFD700] to-[#B8860B] text-black border-[#FFD700]/50' : ''}
-            `}>
-              <Medal size={14} className={hackathon.badge.type === 'gold' ? 'text-black' : 'text-white'} />
-              {hackathon.badge.text}
-            </div>
-          )}
-          {/* GALLERY AREA */}
-          <div className="relative p-3 sm:p-4 flex items-center justify-center bg-black/30">
-            <div
-              className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/10 cursor-pointer"
-              onClick={() => onImageClick?.(hackathon, index)}
-            >
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={index}
-                  src={hackathon.images[index]}
-                  alt={`${hackathon.title} gallery image ${index + 1}`}
-                  initial={{ opacity: 0, scale: 1.05 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              </AnimatePresence>
+    <article className="py-8 border-b border-theme-border-light grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      {/* Gallery Thumbnail */}
+      <div className="lg:col-span-5">
+        <div className="border border-theme-border bg-surface rounded-sm overflow-hidden">
+          <button
+            type="button"
+            onClick={() => onOpenGallery(hackathon, index)}
+            className="block w-full aspect-video relative overflow-hidden bg-surface-light text-left cursor-zoom-in"
+            aria-label={`Open ${hackathon.title} photo ${index + 1} of ${total}`}
+          >
+            <img
+              src={hackathon.images[index]}
+              alt={`${hackathon.title} photo ${index + 1}`}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </button>
 
-              {/* overlay */}
-              <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent" />
-
-              {/* controls */}
-              <div className="absolute inset-0 flex items-center justify-between px-3 opacity-0 group-hover:opacity-100 transition">
-                <button
-                  onClick={(e) => { e.stopPropagation(); prev(); }}
-                  className="p-2 bg-black/50 hover:bg-black/80 text-white rounded-full transition"
-                  aria-label="Previous image"
-                >
-                  <ChevronLeft size={16} />
-                </button>
-                <button
-                  onClick={(e) => { e.stopPropagation(); next(); }}
-                  className="p-2 bg-black/50 hover:bg-black/80 text-white rounded-full transition"
-                  aria-label="Next image"
-                >
-                  <ChevronRight size={16} />
-                </button>
-              </div>
-
-              {/* dots */}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1">
-                {hackathon.images.map((_, i) => (
-                  <div
-                    key={i}
-                    className={`h-1.5 rounded-full ${i === index ? "w-4 bg-accent" : "w-1.5 bg-white/50"
-                      }`}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* OVERVIEW AREA */}
-          <div className="p-5 sm:p-6 flex flex-col border-b border-white/10">
-            <div className="flex justify-between items-start mb-3">
-              <span className="text-xs uppercase tracking-widest text-accent">
-                Overview
-              </span>
-              <div className="flex items-center gap-2 text-xs text-white/60">
-                <Calendar size={14} />
-                {hackathon.date}
-              </div>
-            </div>
-
-            <h3 className="text-2xl font-bold text-white mb-1">
-              {hackathon.title}
-            </h3>
-
-            <p className="text-accent text-sm font-medium mb-4">
-              {hackathon.organization}
-            </p>
-
-            <p className="text-white/70 text-sm leading-relaxed">
-              {hackathon.description}
-            </p>
-          </div>
-
-          {/* PROJECT AREA */}
-          <div className="p-5 sm:p-6 flex flex-col grow">
-            <span className="text-xs uppercase tracking-widest text-accent mb-3">
-              Project
+          <div className="px-3 py-2 border-t border-theme-border-light flex items-center justify-between font-mono text-[11px] text-secondary">
+            <span>
+              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </span>
-
-            <h4 className="text-lg font-semibold text-white mb-2">
-              {hackathon.project.name}
-            </h4>
-
-            <p className="text-white/70 text-sm mb-6 leading-relaxed">
-              {hackathon.project.description}
-            </p>
-
-            <div className="flex flex-wrap gap-2 mb-6">
-              {hackathon.project.tech.map((tech, i) => (
-                <span
-                  key={i}
-                  className="px-2 py-1 text-[11px] rounded-md 
-                  bg-white/4 border border-white/10 text-white/70
-                  hover:bg-accent/10 hover:text-accent transition"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap gap-3 mt-auto">
-              <a
-                href={hackathon.project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="flex flex-1 justify-center items-center gap-2 px-4 py-2 rounded-lg 
-                bg-white/5 hover:bg-accent border border-white/10 
-                text-sm font-medium transition"
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={prev}
+                aria-label={`Previous ${hackathon.title} photo`}
+                className="p-1 hover:text-primary transition-colors"
               >
-                <Github size={16} /> Code
-              </a>
-
-              <a
-                href={hackathon.project.demo}
-                target="_blank"
-                rel="noreferrer"
-                className="flex flex-1 justify-center items-center gap-2 px-4 py-2 rounded-lg 
-                bg-white/5 hover:bg-accent border border-white/10 
-                text-sm font-medium transition"
+                <ChevronLeft size={15} />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-label={`Next ${hackathon.title} photo`}
+                className="p-1 hover:text-primary transition-colors"
               >
-                <ExternalLink size={16} /> Live
-              </a>
+                <ChevronRight size={15} />
+              </button>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Details */}
+      <div className="lg:col-span-7 flex flex-col justify-between">
+        <div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2 font-mono text-xs">
+            <span className="text-secondary">{hackathon.date}</span>
+            <span className="text-muted" aria-hidden="true">·</span>
+            <span className="text-secondary">{hackathon.organization}</span>
+            {hackathon.result && (
+              <>
+                <span className="text-muted" aria-hidden="true">·</span>
+                <span className="text-accent font-medium uppercase tracking-wider">
+                  {hackathon.result}
+                </span>
+              </>
+            )}
+          </div>
+
+          <h3 className="text-xl sm:text-2xl font-medium text-primary tracking-tight mb-1">
+            {hackathon.title}
+          </h3>
+
+          <p className="text-sm font-medium text-primary/90 mb-2">
+            Built: {hackathon.project.name}
+          </p>
+
+          <p className="text-sm text-secondary leading-relaxed mb-4 max-w-xl">
+            {hackathon.project.description}
+          </p>
+
+          <p className="font-mono text-xs text-muted mb-5">
+            {hackathon.project.tech.join(" · ")}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-5">
+          <a
+            href={hackathon.project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-accent transition-colors editorial-link"
+          >
+            <span>Live</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <a
+            href={hackathon.project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-sm text-secondary hover:text-primary transition-colors editorial-link"
+          >
+            <span>Repo</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Lightbox({ hackathon, initialIndex, onClose }) {
+  const [index, setIndex] = useState(initialIndex);
+  const total = hackathon.images.length;
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") setIndex((i) => (i + 1) % total);
+      if (e.key === "ArrowLeft") setIndex((i) => (i - 1 + total) % total);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [total, onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${hackathon.title} image viewer`}
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4 sm:p-8"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-4xl flex items-center justify-between text-white/80 font-mono text-xs mb-3"
+      >
+        <span>
+          {hackathon.title} — {index + 1} / {total}
+        </span>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close image viewer"
+          className="p-2 text-white hover:text-accent transition-colors"
+        >
+          <X size={20} />
+        </button>
+      </div>
+
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative max-w-4xl w-full flex items-center justify-center"
+      >
+        <img
+          src={hackathon.images[index]}
+          alt={`${hackathon.title} photo ${index + 1}`}
+          className="max-h-[78vh] w-auto object-contain rounded-sm"
+        />
+      </div>
+
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="mt-4 flex items-center gap-4 text-white"
+      >
+        <button
+          type="button"
+          onClick={() => setIndex((i) => (i - 1 + total) % total)}
+          aria-label="Previous photo"
+          className="p-2 border border-white/20 rounded-sm hover:border-white/50 transition-colors"
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <button
+          type="button"
+          onClick={() => setIndex((i) => (i + 1) % total)}
+          aria-label="Next photo"
+          className="p-2 border border-white/20 rounded-sm hover:border-white/50 transition-colors"
+        >
+          <ChevronRight size={18} />
+        </button>
       </div>
     </div>
   );
-};
-
-const FullScreenGallery = ({ hackathon, initialIndex = 0, onClose }) => {
-  const [index, setIndex] = useState(initialIndex);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % hackathon.images.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [hackathon.images.length]);
-
-  const next = () => setIndex((prev) => (prev + 1) % hackathon.images.length);
-  const prev = () =>
-    setIndex((prev) => (prev - 1 + hackathon.images.length) % hackathon.images.length);
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [hackathon.images.length, onClose]);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={onClose}
-      className="fixed inset-0 z-100 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-    >
-      <button
-        onClick={onClose}
-        className="absolute top-6 right-6 p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition z-50"
-        aria-label="Close gallery"
-      >
-        <X size={24} />
-      </button>
-
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          prev();
-        }}
-        className="absolute left-6 top-1/2 -translate-y-1/2 p-4 bg-white/10 hover:bg-white/20 text-white rounded-full transition z-50 hidden sm:block"
-        aria-label="Previous image"
-      >
-        <ChevronLeft size={32} />
-      </button>
-
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          next();
-        }}
-        className="absolute right-6 top-1/2 -translate-y-1/2 p-4 bg-white/10 hover:bg-white/20 text-white rounded-full transition z-50 hidden sm:block"
-        aria-label="Next image"
-      >
-        <ChevronRight size={32} />
-      </button>
-
-      <div className="relative w-full h-full flex items-center justify-center pointer-events-none">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={index}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            src={hackathon.images[index]}
-            alt={`${hackathon.title} full screen gallery image ${index + 1}`}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] max-w-[90vw] object-contain rounded-lg shadow-2xl pointer-events-auto"
-          />
-        </AnimatePresence>
-      </div>
-
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-50">
-        {hackathon.images.map((_, i) => (
-          <button
-            key={i}
-            onClick={(e) => {
-              e.stopPropagation();
-              setIndex(i);
-            }}
-            aria-label={`Go to image ${i + 1}`}
-            className={`h-2 rounded-full transition-all ${i === index ? "w-6 bg-accent" : "w-2 bg-white/50 hover:bg-white/80"
-              }`}
-          />
-        ))}
-      </div>
-    </motion.div>
-  );
-};
+}
 
 export default function Hackathons({ isPage = false }) {
   const TitleTag = isPage ? "h1" : "h2";
   const [selectedGallery, setSelectedGallery] = useState(null);
 
   useEffect(() => {
-    if (selectedGallery) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = selectedGallery ? "hidden" : "";
     return () => {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
   }, [selectedGallery]);
 
   return (
-    <section id="hackathons" className="relative py-28">
-      {/* FULL SCREEN MODAL */}
-      <AnimatePresence>
-        {selectedGallery && (
-          <FullScreenGallery
-            hackathon={selectedGallery.hackathon}
-            initialIndex={selectedGallery.index}
-            onClose={() => setSelectedGallery(null)}
-          />
-        )}
-      </AnimatePresence>
+    <section id="hackathons" className="w-full border-b border-theme-border">
+      {selectedGallery && (
+        <Lightbox
+          hackathon={selectedGallery.hackathon}
+          initialIndex={selectedGallery.index}
+          onClose={() => setSelectedGallery(null)}
+        />
+      )}
 
-      {/* background glow */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute -top-37.5 left-1/2 -translate-x-1/2 w-150 h-150 bg-accent/20 blur-[120px] rounded-full" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-
-        {/* header */}
-        <Reveal>
-          <div className="text-center mb-20">
-            <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-accent/10 border border-accent/20 mb-6">
-              <Trophy size={14} className="text-accent" />
-              <span className="text-xs text-accent uppercase tracking-wider">
-                Hackathons
-              </span>
-            </div>
-
-            <TitleTag className="text-2xl sm:text-4xl md:text-6xl font-bold mb-6">
-              Building Under Pressure
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-secondary mb-3">
+              04 / Hackathons
+            </span>
+            <TitleTag className="font-editorial text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-primary">
+              Built Under Time Limits
             </TitleTag>
-
-            <p className="text-white/70 max-w-2xl mx-auto text-lg">
-              Real-world projects built during intense hackathons where ideas
-              turn into working products.
-            </p>
           </div>
-        </Reveal>
+          <p className="text-sm text-secondary max-w-md leading-relaxed">
+            Working prototypes shipped in 24- to 48-hour team sprints, with
+            event photos and certificates.
+          </p>
+        </div>
 
-        {/* cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14 justify-items-center">
-          {hackathons.map((h, i) => (
-            <Reveal key={i} delay={i * 0.1}>
-              <div className="max-w-md lg:max-w-none w-full h-full">
-                <HackathonCard
-                  hackathon={h}
-                  onImageClick={(hackathon, index) => setSelectedGallery({ hackathon, index })}
-                />
-              </div>
-            </Reveal>
+        <div className="border-t border-theme-border">
+          {hackathons.map((h) => (
+            <HackathonRow
+              key={h.title}
+              hackathon={h}
+              onOpenGallery={(hackathon, index) =>
+                setSelectedGallery({ hackathon, index })
+              }
+            />
           ))}
         </div>
       </div>

@@ -1,17 +1,14 @@
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Sun, Moon } from "lucide-react";
-import Reveal from "./animations/Reveal";
-import logo from "../assets/profile/logo.webp";
 
 const navItems = [
-  { name: "About", href: "/about-dev-patel" },
-  { name: "Education", href: "/academic-education" },
-  { name: "Skills", href: "/developer-skills" },
   { name: "Projects", href: "/software-projects" },
+  { name: "About", href: "/about-dev-patel" },
+  { name: "Skills", href: "/developer-skills" },
   { name: "Hackathons", href: "/hackathon-experience" },
   { name: "Open Source", href: "/open-source-contributions" },
+  { name: "Education", href: "/academic-education" },
   { name: "Certifications", href: "/tech-certifications" },
   { name: "LeetCode", href: "/leetcode-profile" },
   { name: "Contact", href: "/contact-dev-patel" },
@@ -19,17 +16,22 @@ const navItems = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpenPath, setMenuOpenPath] = useState(null);
+  const location = useLocation();
+  const mobileMenuOpen = menuOpenPath === location.pathname;
+
   const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem("theme");
-    return saved ? saved === "dark" : true;
+    try {
+      const saved = localStorage.getItem("theme");
+      return saved ? saved === "dark" : true;
+    } catch {
+      return true;
+    }
   });
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -37,130 +39,123 @@ export default function Navbar() {
     const root = document.documentElement;
     if (isDark) {
       root.classList.remove("light");
+      root.classList.add("dark");
       localStorage.setItem("theme", "dark");
     } else {
+      root.classList.remove("dark");
       root.classList.add("light");
       localStorage.setItem("theme", "light");
     }
   }, [isDark]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpenPath(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
   const toggleTheme = () => setIsDark((prev) => !prev);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 left-0 right-0 z-50 transition-colors duration-200 ${
         scrolled
-          ? "py-4 backdrop-blur-lg bg-surface/80 border-b border-theme-border"
-          : "py-6 bg-transparent"
+          ? "bg-background/95 backdrop-blur-sm border-b border-theme-border"
+          : "bg-background border-b border-theme-border-light"
       }`}
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-12 flex justify-between items-center">
-        {/* Logo */}
-        <Reveal y={0} delay={0.1}>
-          <Link
-            to="/"
-            className="flex items-center gap-2 group"
-          >
-            <div className="w-10 h-10 rounded-xl overflow-hidden border border-theme-border group-hover:border-accent/50 transition-colors">
-              <img src={logo} alt="Dev Patel Logo" className="w-full h-full object-cover" />
-            </div>
-            <span className="font-syne text-xl font-bold tracking-tight text-white group-hover:text-accent transition-colors">
-              Dev<span className="text-accent">.</span>
-            </span>
-          </Link>
-        </Reveal>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <Link
+          to="/"
+          className="font-editorial text-xl font-medium tracking-tight text-primary hover:text-accent transition-colors shrink-0"
+        >
+          Dev Patel<span className="text-accent">.</span>
+        </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center space-x-6 xl:space-x-8">
-          {navItems.map((item, idx) => (
-            <Reveal key={item.name} y={0} delay={0.1 + idx * 0.05}>
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 xl:gap-6">
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.href;
+            return (
               <Link
+                key={item.href}
                 to={item.href}
-                className="font-sans text-sm text-secondary hover:text-white transition-colors relative group"
+                aria-current={isActive ? "page" : undefined}
+                className={`text-[13px] tracking-tight transition-colors editorial-link ${
+                  isActive
+                    ? "text-accent font-medium"
+                    : "text-secondary hover:text-primary"
+                }`}
               >
                 {item.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full" />
               </Link>
-            </Reveal>
-          ))}
+            );
+          })}
 
-          {/* Theme Toggle */}
-          <Reveal y={0} delay={0.5}>
-            <button
-              onClick={toggleTheme}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className="ml-2 p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300"
-            >
-              <motion.div
-                key={isDark ? "moon" : "sun"}
-                initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
-                animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
-                transition={{ duration: 0.3 }}
-              >
-                {isDark ? (
-                  <Sun size={18} className="text-amber-400" />
-                ) : (
-                  <Moon size={18} className="text-indigo-500" />
-                )}
-              </motion.div>
-            </button>
-          </Reveal>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="ml-2 p-2 border border-theme-border text-secondary hover:text-primary hover:border-primary/40 transition-colors rounded-sm"
+          >
+            {isDark ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
         </nav>
 
         {/* Mobile Controls */}
-        <div className="flex items-center gap-2 sm:gap-3 lg:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <button
+            type="button"
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300"
+            className="p-2 border border-theme-border text-secondary hover:text-primary transition-colors rounded-sm"
           >
-            <motion.div
-              key={isDark ? "mob-moon" : "mob-sun"}
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              transition={{ duration: 0.3 }}
-            >
-              {isDark ? (
-                <Sun size={18} className="text-amber-400" />
-              ) : (
-                <Moon size={18} className="text-indigo-500" />
-              )}
-            </motion.div>
+            {isDark ? <Sun size={16} /> : <Moon size={16} />}
           </button>
 
           <button
-            className="text-secondary hover:text-white"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            type="button"
+            onClick={() =>
+              setMenuOpenPath((prev) =>
+                prev === location.pathname ? null : location.pathname
+              )
+            }
+            aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            className="p-2 border border-theme-border text-secondary hover:text-primary transition-colors rounded-sm"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 backdrop-blur-xl bg-surface/95 border-b border-theme-border p-6 flex flex-col space-y-3 lg:hidden max-h-[85vh] overflow-y-auto shadow-2xl"
-          >
-            {navItems.map((item) => (
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="lg:hidden border-b border-theme-border bg-background px-5 sm:px-8 py-4 flex flex-col divide-y divide-theme-border-light max-h-[80vh] overflow-y-auto"
+        >
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.href;
+            return (
               <Link
-                key={item.name}
+                key={item.href}
                 to={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="font-sans text-sm text-secondary hover:text-white p-2 rounded-lg hover:bg-white/5 transition-colors"
+                onClick={() => setMenuOpenPath(null)}
+                aria-current={isActive ? "page" : undefined}
+                className={`py-3 text-sm transition-colors ${
+                  isActive ? "text-accent font-medium" : "text-secondary hover:text-primary"
+                }`}
               >
                 {item.name}
               </Link>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            );
+          })}
+        </nav>
+      )}
     </header>
   );
 }

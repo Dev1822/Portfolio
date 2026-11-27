@@ -2,55 +2,41 @@
 <html lang="en" class="dark">
 
 <head>
-  <!-- Character Encoding -->
   <meta charset="UTF-8" />
-
-  <!-- Mobile Responsiveness -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Browser Compatibility -->
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-  <!-- Primary Title -->
-  <title>
-    Dev Patel | Full Stack Developer | Data Analyst | AI & ML Enthusiast | Portfolio
-  </title>
+  <title>Dev Patel — Full-Stack Developer &amp; Data Analyst</title>
 
-  <!-- Primary Meta Description -->
   <meta name="description"
-    content="Dev Patel is a Full Stack Developer and Data Analyst specializing in AI & ML. Explore projects, hackathon wins, certifications, and technical achievements." />
-
-  <!-- Keywords (Optional, for completeness) -->
+    content="Portfolio of Dev Patel, a Computer Engineering student building full-stack web applications, machine learning tools, and data analyses." />
   <meta name="keywords"
-    content="Dev Patel, full stack developer, mern stack developer, data analyst, portfolio, hackathon, coding projects, certifications" />
-
-  <!-- Author -->
+    content="Dev Patel, full stack developer, data analyst, machine learning, React, Python, portfolio" />
   <meta name="author" content="Dev Patel" />
-
-  <!-- Theme Color (Mobile Browsers) -->
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#111110" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/webp" href="/logo.webp" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111110'/%3E%3Ctext x='6' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23EFEDE8'%3ED%3C/text%3E%3Ccircle cx='24' cy='21' r='2.5' fill='%23E8684A'/%3E%3C/svg%3E" />
+  <link rel="alternate icon" type="image/webp" href="/logo.webp" />
 
-  <!-- Open Graph (For WhatsApp, LinkedIn, Facebook sharing) -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dev Patel | Portfolio Website" />
+  <meta property="og:title" content="Dev Patel — Full-Stack Developer &amp; Data Analyst" />
   <meta property="og:description"
-    content="Portfolio showcasing projects, hackathons, certifications, and achievements." />
+    content="Full-stack web applications, machine learning tools, data analyses, and open-source work by Dev Patel." />
   <meta property="og:url" content="https://dev-d-patel-portfolio.vercel.app/" />
   <meta property="og:image" content="https://dev-d-patel-portfolio.vercel.app/logo.webp" />
 
-  <!-- Twitter Card (For Twitter/X sharing) -->
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dev Patel Portfolio" />
-  <meta name="twitter:description" content="Explore my projects, achievements, and certifications." />
+  <meta name="twitter:title" content="Dev Patel — Full-Stack Developer &amp; Data Analyst" />
+  <meta name="twitter:description"
+    content="Full-stack web applications, machine learning tools, data analyses, and open-source work by Dev Patel." />
   <meta name="twitter:image" content="https://dev-d-patel-portfolio.vercel.app/logo.webp" />
 
-  <!-- Robots Instruction -->
   <meta name="robots" content="index, follow" />
 
-  <!-- Structured Data (Schema.org for better indexing) -->
+  <!-- Structured Data -->
   <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -72,53 +58,56 @@
           "JavaScript",
           "Node.js",
           "MongoDB",
-          "Frontend Development",
-          "AI/ML"
+          "Python",
+          "Machine Learning"
         ]
       }
-    </script>
+  </script>
 
-  <!-- Preconnect for Performance -->
+  <!-- Google Fonts: Newsreader (Editorial Serif) + IBM Plex Sans (Technical Text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
 
-  <!-- Font Preloads -->
-  <link rel="preload" href="/fonts/inter-400.ttf" as="font" type="font/ttf" crossorigin="anonymous">
-
-  <!-- Critical CSS -->
+  <!-- Critical CSS to prevent FOUC -->
   <style id="critical-css">
     :root {
-      --color-background: #0a0a0a;
-      --color-surface: #121212;
-      --color-surface-light: #1e1e1e;
-      --color-primary: #ffffff;
-      --color-secondary: #a1a1aa;
-      --color-accent: #2563eb;
-      --color-theme-border: rgba(255, 255, 255, 0.1);
-      --color-theme-border-light: rgba(255, 255, 255, 0.05);
-      --color-theme-hover-bg: rgba(255, 255, 255, 0.05);
-      --color-theme-text-muted: rgba(255, 255, 255, 0.5);
-      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-syne: 'Syne', sans-serif;
-      --font-spacemono: 'Space Mono', monospace;
+      --color-background: #111110;
+      --color-surface: #191917;
+      --color-surface-light: #22221F;
+      --color-primary: #EFEDE8;
+      --color-secondary: #A6A39B;
+      --color-muted: #827F78;
+      --color-accent: #E8684A;
+      --color-accent-fg: #111110;
+      --color-theme-border: rgba(239, 237, 232, 0.14);
+      --color-theme-border-light: rgba(239, 237, 232, 0.08);
+      --color-theme-hover-bg: rgba(239, 237, 232, 0.05);
+      --color-theme-text-muted: #827F78;
     }
 
     html.light {
-      --color-background: #f5f5f7;
-      --color-surface: #e8e8ec;
-      --color-surface-light: #dcdce0;
-      --color-primary: #1a1a2e;
-      --color-secondary: #52526a;
-      --color-accent: #2563eb;
-      --color-theme-border: rgba(0, 0, 0, 0.1);
-      --color-theme-border-light: rgba(0, 0, 0, 0.05);
-      --color-theme-hover-bg: rgba(0, 0, 0, 0.05);
-      --color-theme-text-muted: rgba(0, 0, 0, 0.6);
+      --color-background: #F6F5F1;
+      --color-surface: #ECEAE4;
+      --color-surface-light: #E2DFD7;
+      --color-primary: #161615;
+      --color-secondary: #575652;
+      --color-muted: #6E6C66;
+      --color-accent: #B83B24;
+      --color-accent-fg: #F6F5F1;
+      --color-theme-border: rgba(22, 22, 21, 0.14);
+      --color-theme-border-light: rgba(22, 22, 21, 0.08);
+      --color-theme-hover-bg: rgba(22, 22, 21, 0.04);
+      --color-theme-text-muted: #6E6C66;
     }
 
     html {
       background-color: var(--color-background);
       color: var(--color-primary);
-      font-family: var(--font-sans);
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
       overflow-x: clip;
       -webkit-text-size-adjust: 100%;
     }
@@ -130,55 +119,29 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
-    /* Navbar Basic Layout */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      transition: all 0.3s ease;
-    }
-
-    /* Hero Basic Layout */
-    .hero-section {
-      width: 100%;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-top: 5rem;
-      position: relative;
-    }
-
-    /* Prevent FOUC for hidden elements */
-    [data-reveal] {
-      opacity: 0;
-    }
   </style>
 
-  <!-- Deferred CSS Loading -->
-  <link rel="preload" href="/src/index.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="/src/index.css">
-  </noscript>
-
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body class="font-sans bg-background text-primary">
-  <!-- Root Element for React -->
   <div id="root"></div>
-
-  <!-- Vite/React Module Script -->
   <script type="module" src="/src/main.jsx"></script>
 
-  <!-- Fallback content for SEO (if JS fails) -->
   <noscript>
-    <h1>Dev Patel - Full Stack Developer Portfolio</h1>
+    <h1>Dev Patel — Full-Stack Developer &amp; Data Analyst</h1>
     <p>
-      This portfolio includes projects, hackathons, certifications, and
-      achievements of Dev Patel.
+      Portfolio of Dev Patel, showcasing software projects, hackathons, open-source work, and certifications.
     </p>
   </noscript>
 </body>

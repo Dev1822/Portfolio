@@ -1,16 +1,34 @@
-import React, { useState } from 'react';
-import emailjs from '@emailjs/browser';
-import { Send, Linkedin, Github, Code2, Youtube, Twitter, Mail, Phone, MapPin } from 'lucide-react';
-import Reveal from './animations/Reveal';
-import Tilt from './animations/Tilt';
+import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
+
+const socials = [
+  { label: "GitHub", href: "https://github.com/Dev1822" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-daxin-patel/" },
+  { label: "LeetCode", href: "https://leetcode.com/Dev_D_Patel" },
+  { label: "YouTube", href: "https://www.youtube.com/@DevDaxinPatel" },
+  { label: "X / Twitter", href: "https://x.com/DevPatel1822" },
+];
 
 export default function Contact({ isPage = false }) {
-  const TitleTag = isPage ? 'h1' : 'h2';
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const TitleTag = isPage ? "h1" : "h2";
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-
   const [error, setError] = useState(null);
+  const [copied, setCopied] = useState(false);
+
+  const emailAddress = "devpatel2007jan@gmail.com";
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback: mailto link is always right beside it
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,7 +40,7 @@ export default function Contact({ isPage = false }) {
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
     if (!serviceId || !templateId || !publicKey) {
-      setError('EmailJS configuration is missing. Please check your .env file.');
+      setError("EmailJS configuration is missing. Please email me directly.");
       setIsSubmitting(false);
       return;
     }
@@ -41,161 +59,207 @@ export default function Contact({ isPage = false }) {
 
       if (result.status === 200) {
         setIsSubmitted(true);
-        setFormData({ name: '', email: '', message: '' });
+        setFormData({ name: "", email: "", message: "" });
         setTimeout(() => setIsSubmitted(false), 5000);
       } else {
-        setError('Something went wrong. Please try again.');
+        setError("Something went wrong. Please try again.");
       }
     } catch (err) {
-      setError(err.text || 'Network error. Please try again later.');
+      setError(err.text || "Network error. Please try again later.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="relative w-full py-24 border-t border-white/5 bg-surface/30">
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-[100px] pointer-events-none"></div>
+    <section id="contact" className="w-full">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Left Column: Direct Contact (Email First, Socials Second) */}
+          <div className="lg:col-span-5 space-y-8">
+            <div>
+              <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-secondary mb-3">
+                09 / Contact
+              </span>
+              <TitleTag className="font-editorial text-3xl sm:text-4xl font-normal tracking-tight text-primary mb-3">
+                Get in Touch
+              </TitleTag>
+              <p className="text-sm sm:text-base text-secondary leading-relaxed">
+                For internships, full-stack or data roles, or project
+                collaborations, email is the fastest way to reach me.
+              </p>
+            </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <Reveal>
-          <div className="mb-16 text-center flex flex-col items-center">
-            <TitleTag className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-white/90">Let's Connect</TitleTag>
-            <div className="w-20 h-1 bg-accent rounded-full mb-6"></div>
-            <p className="text-secondary max-w-xl text-lg">Looking to collaborate on a project? Drop a message below.</p>
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-5xl mx-auto">
-          {/* Contact Info */}
-          <div className="flex flex-col space-y-8">
-            <Reveal x={-30} delay={0.2}>
-              <div className="glass-card p-8 group bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl h-full">
-                  <h3 className="text-2xl font-semibold mb-6 text-white/90">Contact Information</h3>
-
-                  <div className="space-y-6">
-                    {[
-                      { icon: Mail, label: "Email", value: "devpatel2007jan@gmail.com", href: "mailto:devpatel2007jan@gmail.com" },
-                      { icon: Phone, label: "Phone", value: "+91 7990267752", href: "tel:+917990267752" },
-                      { icon: MapPin, label: "Location", value: "Kalol, Gujarat, India", href: "https://maps.google.com/?q=Kalol,Gujarat,India" }
-                    ].map((item, i) => (
-                      <Reveal key={i} x={-20} delay={0.2 + i * 0.1}>
-                        <a
-                          href={item.href}
-                          className="group flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-accent/20 hover:bg-white/5 transition-all duration-300"
-                        >
-                          <div className="w-12 h-12 rounded-lg bg-accent/5 flex items-center justify-center text-accent transition-all duration-300">
-                            <item.icon size={20} />
-                          </div>
-                          <div>
-                            <p className="text-xs text-secondary uppercase tracking-widest font-spacemono">{item.label}</p>
-                            <p className="text-white font-medium group-hover:text-accent transition-colors">{item.value}</p>
-                          </div>
-                        </a>
-                      </Reveal>
-                    ))}
-                  </div>
+            <div className="border-t border-theme-border divide-y divide-theme-border-light">
+              {/* Email */}
+              <div className="py-4">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">
+                  Email (Preferred)
+                </span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={`mailto:${emailAddress}`}
+                    className="text-base font-medium text-primary hover:text-accent transition-colors editorial-link"
+                  >
+                    {emailAddress}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex items-center gap-1 px-2 py-1 border border-theme-border text-[11px] font-mono text-secondary hover:text-primary rounded-sm transition-colors"
+                  >
+                    {copied ? <Check size={12} /> : <Copy size={12} />}
+                    <span>{copied ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
               </div>
-            </Reveal>
-            <div className="flex items-center gap-4">
-              {[
-                { icon: Github, href: "https://github.com/Dev1822", label: "GitHub" },
-                { icon: Linkedin, href: "https://www.linkedin.com/in/dev-daxin-patel/", label: "LinkedIn" },
-                { icon: Code2, href: "https://leetcode.com/Dev_D_Patel", label: "LeetCode" },
-                { icon: Youtube, href: "https://www.youtube.com/@DevDaxinPatel", label: "YouTube" },
-                { icon: Twitter, href: "https://x.com/DevPatel1822", label: "Twitter" }
-              ].map((social, i) => (
+
+              {/* Phone */}
+              <div className="py-4">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">
+                  Phone
+                </span>
                 <a
-                  key={i}
-                  href={social.href}
+                  href="tel:+917990267752"
+                  className="text-sm font-mono text-primary hover:text-accent transition-colors"
+                >
+                  +91 7990267752
+                </a>
+              </div>
+
+              {/* Location */}
+              <div className="py-4">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1">
+                  Location
+                </span>
+                <a
+                  href="https://maps.google.com/?q=Kalol,Gujarat,India"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="p-3 rounded-xl backdrop-blur-lg bg-white/5 border border-white/10 text-secondary hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                  className="inline-flex items-center gap-1 text-sm text-primary hover:text-accent transition-colors editorial-link"
                 >
-                  <social.icon size={20} />
+                  <span>Kalol, Gujarat, India</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
                 </a>
-              ))}
+              </div>
+
+              {/* Socials */}
+              <div className="py-4">
+                <span className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">
+                  Elsewhere
+                </span>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {socials.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm text-secondary hover:text-primary transition-colors editorial-link"
+                    >
+                      <span>{s.label}</span>
+                      <ArrowUpRight size={12} className="opacity-60" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <Reveal x={30} delay={0.4}>
-            <form onSubmit={handleSubmit} className="glass-card p-8 flex flex-col gap-6 relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl">
-              {isSubmitted && (
-                <div className="absolute inset-0 bg-background/80 backdrop-blur-sm rounded-2xl flex flex-col items-center justify-center z-20">
-                  <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mb-4">
-                    <Send size={32} />
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">Message Sent!</h3>
-                  <p className="text-secondary">I'll get back to you shortly.</p>
-                </div>
-              )}
-
-              <div className="flex flex-col gap-2">
-                <label htmlFor="name" className="text-sm font-medium text-secondary ml-1">Name</label>
+          {/* Right Column: Clean Form */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className="border border-theme-border bg-surface p-6 sm:p-8 rounded-sm space-y-5"
+            >
+              <div>
+                <label
+                  htmlFor="name"
+                  className="block font-mono text-xs uppercase tracking-wider text-secondary mb-2"
+                >
+                  Name
+                </label>
                 <input
                   type="text"
                   id="name"
                   required
                   value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 outline-none focus:border-accent/50 transition-all font-sans"
-                  placeholder="John Doe"
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
+                  className="w-full bg-background border border-theme-border rounded-sm px-3.5 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent focus:outline-none transition-colors"
+                  placeholder="Your name"
                 />
               </div>
 
-              <div className="flex flex-col gap-2">
-                <label htmlFor="email" className="text-sm font-medium text-secondary ml-1">Email</label>
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block font-mono text-xs uppercase tracking-wider text-secondary mb-2"
+                >
+                  Email
+                </label>
                 <input
                   type="email"
                   id="email"
                   required
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 outline-none focus:border-accent/50 transition-all font-sans"
-                  placeholder="john@example.com"
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
+                  className="w-full bg-background border border-theme-border rounded-sm px-3.5 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent focus:outline-none transition-colors"
+                  placeholder="you@example.com"
                 />
               </div>
 
-              <div className="flex flex-col gap-2">
-                <label htmlFor="message" className="text-sm font-medium text-secondary ml-1">Message</label>
+              <div>
+                <label
+                  htmlFor="message"
+                  className="block font-mono text-xs uppercase tracking-wider text-secondary mb-2"
+                >
+                  Message
+                </label>
                 <textarea
                   id="message"
                   required
-                  rows="4"
+                  rows="5"
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 outline-none focus:border-accent/50 transition-all font-sans resize-none"
-                  placeholder="Tell me about your project..."
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
+                  className="w-full bg-background border border-theme-border rounded-sm px-3.5 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent focus:outline-none transition-colors resize-y"
+                  placeholder="Tell me what you're working on..."
                 />
               </div>
 
               {error && (
-                <div className="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-sm">
+                <div
+                  role="alert"
+                  className="p-3 border border-accent/50 bg-accent/10 text-sm text-primary rounded-sm"
+                >
                   {error}
+                </div>
+              )}
+
+              {isSubmitted && (
+                <div
+                  role="status"
+                  className="p-3 border border-theme-border bg-background text-sm text-primary rounded-sm"
+                >
+                  Message sent. I&apos;ll reply soon.
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full mt-2 bg-white text-black font-semibold rounded-xl py-4 flex items-center justify-center gap-2 hover:bg-white/90 focus:scale-[0.98] transition-all disabled:opacity-70 disabled:cursor-not-allowed group overflow-hidden relative"
+                className="px-6 py-3 bg-primary text-background text-sm font-medium rounded-sm hover:bg-accent hover:text-accent-fg transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? (
-                  <span className="flex items-center gap-2">
-                    <span className="w-5 h-5 border-2 border-black/20 border-t-black rounded-full animate-spin"></span>
-                    Sending...
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-2 relative z-10">
-                    Send Message
-                    <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                  </span>
-                )}
+                {isSubmitting ? "Sending…" : "Send Message"}
               </button>
             </form>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

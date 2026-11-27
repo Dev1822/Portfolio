@@ -1,73 +1,95 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { User, BookOpen, Target, ChevronRight } from 'lucide-react';
-import profileImg from '../assets/profile/profile.webp';
-import Reveal from './animations/Reveal';
+import React from "react";
+import profileImg from "../assets/profile/profile.webp";
+
+const timeline = [
+  {
+    year: "2024 — Present",
+    title: "AI & ML Specialization",
+    desc: "Training regression and classification models with scikit-learn, running exploratory data analyses in Python, and wiring ML backends to React.",
+  },
+  {
+    year: "2023 — 2024",
+    title: "Full-Stack Development",
+    desc: "Built MERN-stack applications, REST APIs, and responsive interfaces with React, Node.js, Express, MongoDB, and Tailwind CSS.",
+  },
+  {
+    year: "2022 — 2023",
+    title: "Computer Engineering",
+    desc: "Started my undergraduate degree, focusing on C, C++, data structures, and core computing fundamentals.",
+  },
+];
 
 export default function About({ isPage = false }) {
-  const TitleTag = isPage ? 'h1' : 'h2';
-  const timeline = [
-    { year: "2024 - Present", title: "AI & ML Specialization", desc: "Exploring deep learning, LLMs, and deploying intelligent systems." },
-    { year: "2023 - 2024", title: "Full Stack Development", desc: "Mastered React, Node.js, and modern high-performance web architectures." },
-    { year: "2022 - 2023", title: "Computer Engineering", desc: "Began academic journey, focusing on core computing foundations and low-level programming." }
-  ];
+  const TitleTag = isPage ? "h1" : "h2";
 
   return (
-    <section id="about" className="relative w-full py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+    <section id="about" className="w-full border-b border-theme-border">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Left Column: Label + Heading */}
+          <div className="lg:col-span-4">
+            <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-secondary mb-3">
+              02 / Background
+            </span>
+            <TitleTag className="font-editorial text-3xl sm:text-4xl font-normal tracking-tight text-primary">
+              About
+            </TitleTag>
 
-        <Reveal>
-          <div className="mb-16">
-            <TitleTag className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 text-white/90">About Me</TitleTag>
-            <div className="w-20 h-1 bg-accent rounded-full"></div>
+            {isPage && (
+              <figure className="mt-8 border border-theme-border bg-surface p-2 rounded-sm max-w-xs">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-surface-light">
+                  <img
+                    src={profileImg}
+                    alt="Portrait of Dev Patel"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: "50% 20%" }}
+                  />
+                </div>
+              </figure>
+            )}
           </div>
-        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          {/* Bio Side */}
-          <div className="flex flex-col space-y-8">
-            {/* Profile Image */}
-            <Reveal x={-30} delay={0.2}>
-              <div className="glass-card w-full max-w-md mx-auto lg:max-w-none h-87.5 md:h-[400px] lg:h-125 rounded-2xl overflow-hidden relative border border-white/5 bg-white/5 backdrop-blur-sm">
-                <div className="absolute inset-0 bg-linear-to-t from-background via-transparent to-transparent z-10 opacity-60"></div>
-                <img
-                  src={profileImg}
-                  alt="Dev Patel"
-                  className="w-full h-full object-cover transition-transform duration-700"
-                  style={{ objectPosition: "50% 20%" }}
-                />
-              </div>
-            </Reveal>
-          </div>
+          {/* Right Column: Concise First-Person Copy + Progression */}
+          <div className="lg:col-span-8 space-y-10">
+            <div className="space-y-5 text-base sm:text-lg text-secondary leading-[1.7] max-w-2xl">
+              <p className="text-primary">
+                I&apos;m a Computer Engineering student working across full-stack
+                web development and applied data analysis.
+              </p>
+              <p>
+                I like taking a problem from raw data or a blank schema to a
+                working product—whether that&apos;s a payroll tool for small Indian
+                businesses, a Flask API serving a loan-approval model, or a
+                cleanly documented open-source repository.
+              </p>
+              <p>
+                Outside coursework, I build in 24- to 48-hour hackathons,
+                maintain and review pull requests in open-source programs, and
+                practice data structures and algorithms on LeetCode.
+              </p>
+            </div>
 
-          {/* Timeline Side */}
-          <div className="space-y-8">
-            <Reveal x={30} delay={0.4}>
-              <div className="glass-card p-5 sm:p-6 lg:p-8 relative overflow-hidden bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl h-full">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-[50px] transition-all duration-500"></div>
-                <h3 className="text-2xl font-semibold mb-4 flex items-center gap-3 text-white/90">
-                  <User className="text-accent" />
-                  Who I am
-                </h3>
-                <p className="text-secondary leading-relaxed text-lg">
-                  I am a Computer Engineering student with a profound passion for Data Science and Full Stack Development. <br className="mb-4" />
-                  My philosophy centers on building products that aren't just technical experiments, but real-world solutions. I thrive at the intersection of aesthetic design and intelligent engineering, constantly pushing the boundaries of what modern web experiences can be.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal x={30} delay={0.6}>
-              <div className="glass-card p-5 sm:p-6 lg:p-8 relative overflow-hidden bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl h-full">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-[50px] transition-all duration-500"></div>
-                <h3 className="text-2xl font-semibold mb-4 flex items-center gap-3 text-white/90">
-                  <Target className="text-blue-400" />
-                  My Vision
-                </h3>
-                <p className="text-secondary leading-relaxed text-lg">
-                  I aim to build intelligent systems that solve real-world problems at scale. I focus on continuously in building practical projects that demonstrate real value.
-                </p>
-              </div>
-            </Reveal>
+            {/* Progression Ledger */}
+            <div className="border-t border-theme-border">
+              {timeline.map((item) => (
+                <div
+                  key={item.year}
+                  className="py-5 border-b border-theme-border-light grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
+                >
+                  <span className="sm:col-span-4 font-mono text-xs text-secondary">
+                    {item.year}
+                  </span>
+                  <div className="sm:col-span-8">
+                    <h3 className="text-base font-medium text-primary mb-1">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-secondary leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
